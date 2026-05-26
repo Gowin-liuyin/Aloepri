@@ -69,6 +69,13 @@ def build_keymat_bert_layernorm_bridge(
 
 
 class KeyMatFusedBertLayerNorm(nn.Module):
+    """
+    WARNING: This fused implementation computes mean/variance in obfuscated space.
+    LayerNorm is NOT equivariant to signed permutations.
+    The Bridge version (KeyMatBertLayerNormBridge) is the ONLY correct path.
+    Use this fused class only for approximate benchmarks.
+    """
+
     def __init__(
         self,
         norm_layer: nn.Module,

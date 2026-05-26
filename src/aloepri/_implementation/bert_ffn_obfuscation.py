@@ -16,6 +16,25 @@ def _resolve_dense(module: nn.Module) -> nn.Module:
     return module.dense if hasattr(module, "dense") else module
 
 
+def _resolve_activation(intermediate_module: nn.Module):
+    intermediate_act_fn = getattr(intermediate_module, "intermediate_act_fn", None)
+    if intermediate_act_fn is not None:
+        return intermediate_act_fn
+
+    config = getattr(intermediate_module, "config", None)
+    hidden_act = getattr(config, "hidden_act", None)
+    if isinstance(hidden_act, str):
+        activation_name = hidden_act.lower()
+        if activation_name == "gelu":
+            return nn.GELU()
+        if activation_name == "gelu_new":
+            return nn.GELU(approximate="tanh")
+        if activation_name == "relu":
+            return nn.ReLU()
+
+    return nn.GELU()
+
+
 def _adapt_output_weight_for_ffn_transform(
     weight: torch.Tensor,
     ffn_transform: FFNTransform,
@@ -38,6 +57,7 @@ class KeyMatBertFFNBridge(nn.Module):
         super().__init__()
         self.intermediate_dense = _resolve_dense(intermediate_module)
         self.output_dense = _resolve_dense(output_module)
+        self.activation = _resolve_activation(intermediate_module)
         self.keymat_transform = keymat_transform
         self.ffn_transform = ffn_transform
         self.recorder = recorder
@@ -46,7 +66,7 @@ class KeyMatBertFFNBridge(nn.Module):
     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
         base_hidden = apply_inverse_keymat_transform(hidden_states, self.keymat_transform)
         intermediate_linear = self.intermediate_dense(base_hidden)
-        intermediate_activated = F.gelu(intermediate_linear)
+        intermediate_activated = self.activation(intermediate_linear)
         intermediate_obfuscated = apply_ffn_up_transform(intermediate_activated, self.ffn_transform)
         output_weight = _adapt_output_weight_for_ffn_transform(
             self.output_dense.weight,
@@ -88,6 +108,7 @@ class KeyMatFusedBertFFN(nn.Module):
     ) -> None:
         super().__init__()
         self.ffn_transform = ffn_transform
+        self.activation = _resolve_activation(intermediate_module)
         self.recorder = recorder
         self.record_name = record_name
 
@@ -132,7 +153,7 @@ class KeyMatFusedBertFFN(nn.Module):
             if self.intermediate_bias is None
             else self.intermediate_bias.to(device=hidden_states.device, dtype=hidden_states.dtype),
         )
-        intermediate_activated = F.gelu(intermediate_linear)
+        intermediate_activated = self.activation(intermediate_linear)
         intermediate_obfuscated = apply_ffn_up_transform(intermediate_activated, self.ffn_transform)
         output_obfuscated = F.linear(
             intermediate_obfuscated,

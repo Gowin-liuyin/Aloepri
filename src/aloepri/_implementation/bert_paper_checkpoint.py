@@ -139,6 +139,10 @@ def export_stage_j_bert_paper_consistent_checkpoint(
     if num_layers < 1 or num_layers > total_layers:
         raise ValueError(f"num_layers must be between 1 and {total_layers}, got {num_layers}")
     adapted_layers = list(range(num_layers))
+    if num_layers < total_layers:
+        raise NotImplementedError(
+            "Partial-layer BERT adaptation (num_layers < total) is not yet supported. All layers must be adapted."
+        )
 
     stage_model, perm_vocab, inv_perm_vocab = _prepare_stage_a_bert_model(baseline_model, tokenizer, seed=seed)
     transform = build_square_monomial_transform(
@@ -236,7 +240,6 @@ def export_stage_j_bert_paper_consistent_checkpoint(
             "track": "paper_consistent_candidate",
             "candidate_role": "canonical_stage_j_acceptance_target",
             "transform_family": "square_monomial_standard_shape",
-            "square_transform": square_transform_metadata,
             "export_visible_components": {
                 "embeddings": {
                     "word_embeddings_obfuscated": True,

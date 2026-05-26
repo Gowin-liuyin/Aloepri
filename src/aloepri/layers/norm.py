@@ -8,9 +8,7 @@ from src.keymat import KeyMatTransform
 from src.aloepri.layers.base import ObfuscatedLayer
 from src.aloepri._implementation.bert_layernorm_bridge import (
     KeyMatBertLayerNormBridge,
-    KeyMatFusedBertLayerNorm,
     build_keymat_bert_layernorm_bridge,
-    build_keymat_fused_bert_layernorm,
 )
 from src.aloepri._implementation.keymat_norm_fusion import KeyMatFusedRMSNorm
 
@@ -76,9 +74,7 @@ def wrap_bert_norm(
 __all__ = [
     "AloePriRMSNorm",
     "KeyMatBertLayerNormBridge",
-    "KeyMatFusedBertLayerNorm",
     "build_keymat_bert_layernorm_bridge",
-    "build_keymat_fused_bert_layernorm",
     "wrap_norm",
     "wrap_bert_norm",
 ]

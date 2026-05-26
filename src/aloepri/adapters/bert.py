@@ -96,7 +96,7 @@ class BertArchitectureAdapter:
 
     @property
     def model_type(self) -> str:
-        return "bert"
+        return str(getattr(self.config, "model_type", "bert"))
 
     @property
     def max_position_embeddings(self) -> int:
@@ -107,8 +107,8 @@ class BertArchitectureAdapter:
         return int(self.config.type_vocab_size)
 
     @property
-    def rope_theta(self) -> float:
-        return float(getattr(self.config, "rope_theta", 10000.0))
+    def rope_theta(self) -> float | None:
+        return None
 
     def describe(self) -> dict[str, Any]:
         return {
@@ -122,6 +122,7 @@ class BertArchitectureAdapter:
             "vocab_size": self.vocab_size,
             "max_position_embeddings": self.max_position_embeddings,
             "type_vocab_size": self.type_vocab_size,
+            "rope_theta": self.rope_theta,
             "has_pooler": getattr(self.model, "pooler", None) is not None,
             "has_token_type_embeddings": getattr(
                 getattr(self.model, "embeddings", object()), "token_type_embeddings", None

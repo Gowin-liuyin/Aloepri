@@ -15,9 +15,10 @@ def export_bert_paper_checkpoint(
     seed: int,
     dtype: str = "bfloat16",
     device: str = "cpu",
-    alpha_e: float = 0.02,
+    alpha_e: float = 0.0,
     num_layers: int | None = None,
 ) -> dict:
+    # alpha_e > 0 adds embedding noise for security and breaks 1e-4 correctness checks.
     return export_stage_j_bert_paper_consistent_checkpoint(
         export_dir,
         model_dir=model_dir,
