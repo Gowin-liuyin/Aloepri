@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "aloepri-paper-aligned"
 version = "0.1.0"
 description = "Paper-aligned AloePri project layout with compatibility implementation copied from the original repository."
