@@ -60,7 +60,7 @@ def _load_bert_bundle_with_fallback(
     perm_vocab = None
     inv_perm_vocab = None
     if client_secret_path.exists():
-        secret = torch.load(client_secret_path, map_location="cpu")
+        secret = torch.load(client_secret_path, map_location="cpu", weights_only=True)
         perm_vocab = torch.as_tensor(secret["perm_vocab"], dtype=torch.long)
         inv_perm_vocab = torch.as_tensor(secret["inv_perm_vocab"], dtype=torch.long)
 
@@ -299,6 +299,11 @@ def _encode_private_outputs(
         result["last_hidden_state"] = outputs.last_hidden_state.detach().cpu().to(torch.float32)
     if hasattr(outputs, "pooler_output") and outputs.pooler_output is not None:
         result["pooler_output"] = outputs.pooler_output.detach().cpu().to(torch.float32)
+
+    if return_type == "pooler_output":
+        result.pop("last_hidden_state", None)
+    if return_type == "last_hidden_state":
+        result.pop("pooler_output", None)
 
     if return_type == "pooler_output" and "pooler_output" not in result:
         raise ValueError("Requested pooler_output, but the model did not return one.")

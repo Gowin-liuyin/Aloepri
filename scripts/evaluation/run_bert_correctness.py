@@ -10,10 +10,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.aloepri._implementation.bert_correctness import run_stage_k_bert_release_correctness
+from src.aloepri._implementation.bert_paper_checkpoint import DEFAULT_BERT_MODEL_DIR
 from src.defaults import DEFAULT_MAX_NEW_TOKENS, DEFAULT_SEED
-
-
-DEFAULT_BERT_MODEL_DIR = "model/bert-base-uncased"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -39,7 +37,6 @@ def main() -> None:
         dtype=args.dtype,
         device=args.device,
         seed=args.seed,
-        max_new_tokens=args.max_new_tokens,
     )
     print(f"Saved BERT correctness evidence under {Path(args.output_dir)}")
     print(f"completion_status: {summary.get('completion_status')}")

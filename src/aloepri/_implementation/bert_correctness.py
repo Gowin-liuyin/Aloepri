@@ -151,7 +151,7 @@ def _load_stage_k_bert_profile_bundle(
 
     tokenizer = _load_bert_tokenizer(server_dir)
     model = _load_bert_model(server_dir, device=device, dtype=dtype)
-    secret = torch.load(client_secret_path, map_location="cpu")
+    secret = torch.load(client_secret_path, map_location="cpu", weights_only=True)
 
     metadata_path = server_dir.parent / "stage_i_metadata.json"
     stage_metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
