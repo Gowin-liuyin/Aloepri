@@ -6,6 +6,10 @@ from typing import Optional
 
 from src.keymat import KeyMatTransform
 from src.aloepri.layers.base import ObfuscatedLayer
+from src.aloepri._implementation.bert_layernorm_bridge import (
+    KeyMatBertLayerNormBridge,
+    build_keymat_bert_layernorm_bridge,
+)
 from src.stage_g_norm import KeyMatFusedRMSNorm
 
 class AloePriRMSNorm(ObfuscatedLayer):
@@ -45,6 +49,20 @@ def wrap_norm(
         norm_layer=norm_layer,
         keymat_transform=keymat_transform,
         kappa=kappa,
+        recorder=recorder,
+        record_name=record_name,
+    )
+
+
+def wrap_bert_norm(
+    norm_layer: nn.Module,
+    keymat_transform: KeyMatTransform,
+    recorder: Optional[object] = None,
+    record_name: Optional[str] = None,
+) -> KeyMatBertLayerNormBridge:
+    return build_keymat_bert_layernorm_bridge(
+        norm_layer=norm_layer,
+        keymat_transform=keymat_transform,
         recorder=recorder,
         record_name=record_name,
     )
