@@ -11,7 +11,7 @@ from src.evaluator import max_abs_error, mean_abs_error, write_json
 from src.llama_local_dev import tokenize_llama_prompt
 from src.model_loader import load_model_and_tokenizer, set_global_seed
 from src.aloepri._implementation.checkpoint_io import load_stage_i_hf_bundle
-from src.aloepri._implementation.llama_paper_checkpoint import DEFAULT_LLAMA_INSTRUCT_MODEL_DIR
+from src.aloepri._implementation.llama.llama_paper_checkpoint import DEFAULT_LLAMA_INSTRUCT_MODEL_DIR
 from src.transforms import map_input_ids, restore_logits
 
 

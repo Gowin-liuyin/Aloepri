@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from src.aloepri._implementation.llama_paper_checkpoint import (
+from src.aloepri._implementation.llama.llama_paper_checkpoint import (
     DEFAULT_LLAMA_INSTRUCT_MODEL_DIR,
     export_stage_j_llama_paper_consistent_checkpoint,
 )
