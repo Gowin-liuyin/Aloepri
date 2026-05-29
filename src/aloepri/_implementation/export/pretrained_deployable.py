@@ -10,7 +10,7 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, Genera
 from src.model_loader import set_global_seed
 from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder
 from src.aloepri._implementation.runtime.keymat_bridge_runtime import build_default_stage_f_keymat, build_layer_stage_f_configs, calibrate_keymat_kappas
-from src.aloepri._implementation.deployable_obfuscation import build_layer_stage_h_configs, build_stage_h_model
+from src.aloepri._implementation.export.deployable_obfuscation import build_layer_stage_h_configs, build_stage_h_model
 
 
 def _normalize_saved_tokenizer_config(server_dir: Path) -> None:

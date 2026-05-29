@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from src.aloepri._implementation.release_bundle_impl import StageKProfile, export_stage_k_release
+from src.aloepri._implementation.export.release_bundle_impl import StageKProfile, export_stage_k_release
 
 
 DEFAULT_LLAMA_PAPER_CONSISTENT_DIR = "artifacts/stage_j_llama_instruct_paper_consistent"

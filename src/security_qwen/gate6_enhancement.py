@@ -11,8 +11,8 @@ from src.defaults import DEFAULT_MODEL_DIR, DEFAULT_MAX_NEW_TOKENS, DEFAULT_OUTP
 from src.evaluator import max_abs_error, mean_abs_error
 from src.key_manager import ordinary_token_ids
 from src.model_loader import load_model_and_tokenizer, set_global_seed, tokenize_prompt
-from src.aloepri._implementation.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
-from src.aloepri._implementation.standard_shape_obfuscation import (
+from src.aloepri._implementation.export.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
+from src.aloepri._implementation.export.standard_shape_obfuscation import (
     SquareDecoderLayerHandoff,
     _adapt_square_layer_inplace,
     obfuscate_embedding_with_square_transform_stage_a,
@@ -20,7 +20,7 @@ from src.aloepri._implementation.standard_shape_obfuscation import (
     permute_rmsnorm_weight_for_square,
 )
 from src.aloepri._implementation.runtime.token_space_runtime import prepare_stage_a_model
-from src.aloepri._implementation.square_transform import build_square_monomial_transform
+from src.aloepri._implementation.export.square_transform import build_square_monomial_transform
 from src.transforms import map_input_ids, restore_logits
 
 

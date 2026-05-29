@@ -6,7 +6,7 @@ from typing import Any
 
 from src.evaluator import write_json
 from src.aloepri._implementation.analysis.bridge_regression import run_stage_j_bridge_regression
-from src.aloepri._implementation.standard_bridge_export import export_stage_j_redesign_standard_bridge
+from src.aloepri._implementation.export.standard_bridge_export import export_stage_j_redesign_standard_bridge
 from src.aloepri._implementation.analysis.standard_weight_proof import build_stage_j_standard_weight_proof
 
 

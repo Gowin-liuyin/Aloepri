@@ -20,8 +20,8 @@ from src.security_qwen.ima import (
 )
 from src.security_qwen.metrics import classify_risk_level
 from src.security_qwen.schema import SecurityEvalTarget, build_security_eval_payload
-from src.aloepri._implementation.deployable_artifact import load_stage_h_artifact
-from src.aloepri._implementation.pretrained_deployable import load_stage_h_pretrained
+from src.aloepri._implementation.export.deployable_artifact import load_stage_h_artifact
+from src.aloepri._implementation.export.pretrained_deployable import load_stage_h_pretrained
 
 
 @dataclass(frozen=True)

@@ -14,8 +14,8 @@ from src.defaults import (
 )
 from src.evaluator import max_abs_error, mean_abs_error, write_json
 from src.model_loader import set_global_seed, tokenize_prompt
-from src.aloepri._implementation.pretrained_deployable import load_stage_h_pretrained
-from src.aloepri._implementation.checkpoint_io import load_stage_i_hf_bundle
+from src.aloepri._implementation.export.pretrained_deployable import load_stage_h_pretrained
+from src.aloepri._implementation.export.checkpoint_io import load_stage_i_hf_bundle
 from src.transforms import map_input_ids, restore_logits
 
 

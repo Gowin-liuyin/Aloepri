@@ -9,7 +9,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from src.defaults import DEFAULT_MAX_NEW_TOKENS, DEFAULT_PROMPTS
 from src.evaluator import max_abs_error, mean_abs_error
 from src.model_loader import tokenize_prompt
-from src.aloepri._implementation.pretrained_deployable import load_stage_h_pretrained
+from src.aloepri._implementation.export.pretrained_deployable import load_stage_h_pretrained
 from src.transforms import map_input_ids, restore_logits
 
 
