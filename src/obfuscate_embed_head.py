@@ -5,34 +5,19 @@ from copy import deepcopy
 import torch
 
 
-def permute_embedding_weight(
-    embed_weight: torch.Tensor,
+def _permute_weight_rows(
+    weight: torch.Tensor,
     perm_vocab: torch.Tensor,
 ) -> torch.Tensor:
-    perm_vocab = perm_vocab.to(embed_weight.device)
-    permuted = embed_weight.clone()
-    permuted[perm_vocab] = embed_weight
+    perm_vocab = perm_vocab.to(weight.device)
+    permuted = weight.clone()
+    permuted[perm_vocab] = weight
     return permuted
 
 
-def permute_lm_head_weight(
-    head_weight: torch.Tensor,
-    perm_vocab: torch.Tensor,
-) -> torch.Tensor:
-    perm_vocab = perm_vocab.to(head_weight.device)
-    permuted = head_weight.clone()
-    permuted[perm_vocab] = head_weight
-    return permuted
-
-
-def permute_output_bias(
-    bias: torch.Tensor,
-    perm_vocab: torch.Tensor,
-) -> torch.Tensor:
-    perm_vocab = perm_vocab.to(bias.device)
-    permuted = bias.clone()
-    permuted[perm_vocab] = bias
-    return permuted
+permute_embedding_weight = _permute_weight_rows
+permute_lm_head_weight = _permute_weight_rows
+permute_output_bias = _permute_weight_rows
 
 
 def build_vocab_permuted_model(
@@ -55,4 +40,3 @@ def build_vocab_permuted_model(
             output_embeddings.bias.copy_(permute_output_bias(output_embeddings.bias.detach(), perm_vocab))
 
     return permuted_model
-
