@@ -46,19 +46,3 @@ def build_keymat_ffn_wrapper(
         recorder=recorder,
         record_name=record_name,
     )
-
-
-def obfuscate_ffn_with_keymat(
-    mlp_module: nn.Module,
-    keymat_transform: KeyMatTransform,
-    ffn_transform: FFNTransform,
-    recorder=None,
-    record_name: str | None = None,
-) -> KeyMatFFNBridge:
-    return build_keymat_ffn_wrapper(
-        mlp_module=mlp_module,
-        keymat_transform=keymat_transform,
-        ffn_transform=ffn_transform,
-        recorder=recorder,
-        record_name=record_name,
-    )
