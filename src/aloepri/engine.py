@@ -52,11 +52,7 @@ class AloePriEngine:
         target_dtype = stage_a_model.dtype
         device = stage_a_model.device
         
-        # 2. Add recording hooks if recorder is provided
-        if recorder is not None:
-            self._add_recording_hooks(stage_a_model, recorder)
-
-        # 3. Obfuscate Embedding
+        # 2. Obfuscate Embedding
         movable_ids = ordinary_token_ids(self.tokenizer)
         stage_a_model.model.embed_tokens = wrap_embedding(
             embed_module=stage_a_model.model.embed_tokens,
@@ -205,7 +201,3 @@ class AloePriEngine:
         stage_a_model.inv_perm_vocab = inv_perm_vocab
         
         return stage_a_model
-
-    def _add_recording_hooks(self, model: nn.Module, recorder: TraceRecorder):
-        # Add basic recording hooks for layers if needed
-        pass
