@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.aloepri._implementation.qwen_correctness import run_stage_k_release_correctness
+from src.aloepri._implementation.qwen.qwen_correctness import run_stage_k_release_correctness
 from src.aloepri._implementation.llama_correctness import run_stage_k_llama_release_correctness
 
 

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from src.aloepri._implementation.qwen_paper_checkpoint import export_stage_j_paper_consistent_candidate
+from src.aloepri._implementation.qwen.qwen_paper_checkpoint import export_stage_j_paper_consistent_candidate
 
 
 def export_qwen_paper_checkpoint(
@@ -18,4 +18,3 @@ def export_qwen_paper_checkpoint(
         materialize=materialize,
         norm_strategy=norm_strategy,
     )
-
