@@ -1,5 +1,7 @@
 ﻿import torch
 
+import src.attention_keys as attention_keys
+
 from src.attention_keys import (
     build_attention_complex_config,
     generate_block_perm,
@@ -40,6 +42,13 @@ def test_tau_permutations_are_valid() -> None:
     tau_group, inv_tau_group = generate_tau_group(7, seed=19)
     assert torch.equal(inv_tau_kv[tau_kv], torch.arange(2))
     assert torch.equal(inv_tau_group[tau_group], torch.arange(7))
+
+
+def test_derangement_helper_matches_public_kv_generation() -> None:
+    tau, inv = attention_keys._generate_derangement_permutation(7, seed=19)
+    expected_tau, expected_inv = generate_tau_kv(7, seed=19)
+    assert torch.equal(tau, expected_tau)
+    assert torch.equal(inv, expected_inv)
 
 
 def test_build_attention_complex_config() -> None:
