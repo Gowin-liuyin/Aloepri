@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.aloepri._implementation.bert_correctness import run_stage_k_bert_release_correctness
-from src.aloepri._implementation.bert_paper_checkpoint import DEFAULT_BERT_MODEL_DIR
+from src.aloepri._implementation.bert.bert_correctness import run_stage_k_bert_release_correctness
+from src.aloepri._implementation.bert.bert_paper_checkpoint import DEFAULT_BERT_MODEL_DIR
 from src.defaults import DEFAULT_MAX_NEW_TOKENS, DEFAULT_SEED
 
 

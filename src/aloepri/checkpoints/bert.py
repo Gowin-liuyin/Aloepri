@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.aloepri._implementation.bert_paper_checkpoint import (
+from src.aloepri._implementation.bert.bert_paper_checkpoint import (
     DEFAULT_BERT_MODEL_DIR,
     export_stage_j_bert_paper_consistent_checkpoint,
 )
