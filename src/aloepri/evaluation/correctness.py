@@ -63,8 +63,9 @@ def run_bert_correctness(
     seed: int,
     max_new_tokens: int,
 ) -> dict:
-    from src.aloepri._implementation.bert_correctness import run_stage_k_bert_release_correctness
+    from src.aloepri._implementation.bert.bert_correctness import run_stage_k_bert_release_correctness
 
+    del max_new_tokens
     return run_stage_k_bert_release_correctness(
         release_dir=bundle_dir,
         output_dir=output_dir,
@@ -73,5 +74,4 @@ def run_bert_correctness(
         dtype=dtype,
         device=device,
         seed=seed,
-        max_new_tokens=max_new_tokens,
     )

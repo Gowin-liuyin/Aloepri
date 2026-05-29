@@ -11,8 +11,8 @@ from transformers import AutoModel, AutoTokenizer
 from src.defaults import DEFAULT_MAX_NEW_TOKENS, DEFAULT_OUTPUT_DIR, DEFAULT_PROMPTS, DEFAULT_SEED
 from src.evaluator import max_abs_error, mean_abs_error, write_json
 from src.model_loader import resolve_torch_dtype, set_global_seed
-from src.aloepri._implementation.bert_layernorm_bridge import build_keymat_bert_layernorm_bridge
-from src.aloepri._implementation.bert_paper_checkpoint import DEFAULT_BERT_MODEL_DIR
+from src.aloepri._implementation.bert.bert_layernorm_bridge import build_keymat_bert_layernorm_bridge
+from src.aloepri._implementation.bert.bert_paper_checkpoint import DEFAULT_BERT_MODEL_DIR
 from src.aloepri._implementation.square_transform import SquareMonomialTransform
 from src.transforms import map_input_ids
 

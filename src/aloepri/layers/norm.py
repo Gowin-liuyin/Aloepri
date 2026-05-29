@@ -6,7 +6,7 @@ from typing import Optional
 
 from src.keymat import KeyMatTransform
 from src.aloepri.layers.base import ObfuscatedLayer
-from src.aloepri._implementation.bert_layernorm_bridge import (
+from src.aloepri._implementation.bert.bert_layernorm_bridge import (
     KeyMatBertLayerNormBridge,
     build_keymat_bert_layernorm_bridge,
 )
