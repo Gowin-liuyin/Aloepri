@@ -6,13 +6,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from src.keymat import KeyMatTransform, apply_keymat_transform
-
-
-def _build_generator(seed: int) -> torch.Generator:
-    generator = torch.Generator(device="cpu")
-    generator.manual_seed(seed)
-    return generator
+from src.keymat import KeyMatTransform, _build_generator, apply_keymat_transform
 
 
 def _resolve_rows(weight: torch.Tensor, movable_ids: torch.Tensor | None) -> torch.Tensor:
