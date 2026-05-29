@@ -20,10 +20,6 @@ def restore_logits(logits: torch.Tensor, perm_vocab: torch.Tensor) -> torch.Tens
     return logits.index_select(dim=-1, index=perm_vocab)
 
 
-def permute_logits(logits: torch.Tensor, perm_vocab: torch.Tensor) -> torch.Tensor:
-    return restore_logits(logits, perm_vocab)
-
-
 def apply_hidden_transform(hidden: torch.Tensor, transform: HiddenTransform) -> torch.Tensor:
     perm = transform.perm.to(hidden.device)
     scale = transform.scale.to(device=hidden.device, dtype=hidden.dtype)

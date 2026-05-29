@@ -7,7 +7,6 @@ from torch import nn
 from torch.nn import functional as F
 
 from src.keymat import KeyMatTransform, apply_keymat_transform
-from src.transforms import restore_logits
 
 
 def _build_generator(seed: int) -> torch.Generator:
@@ -78,10 +77,6 @@ def obfuscate_head_with_keymat(
     noisy = add_head_noise(head_weight, alpha_h=alpha_h, seed=seed, movable_ids=movable_ids)
     inverse = keymat_transform.inverse.to(dtype=noisy.dtype)
     return noisy @ inverse.T
-
-
-def restore_logits_from_keymat_head(logits: torch.Tensor, perm_vocab: torch.Tensor) -> torch.Tensor:
-    return restore_logits(logits, perm_vocab)
 
 
 @dataclass(frozen=True)
