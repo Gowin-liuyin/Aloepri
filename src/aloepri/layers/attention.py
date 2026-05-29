@@ -7,7 +7,7 @@ from typing import Optional
 from src.keymat import KeyMatTransform
 from src.attention_keys import AttentionComplexConfig
 from src.aloepri.layers.base import ObfuscatedLayer
-from src.aloepri._implementation.static_attention_obfuscation import StaticizedQwen2Attention, build_staticized_attention
+from src.aloepri._implementation.qwen.static_attention_obfuscation import StaticizedQwen2Attention, build_staticized_attention
 
 class AloePriAttention(ObfuscatedLayer):
     """

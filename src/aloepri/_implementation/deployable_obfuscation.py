@@ -14,7 +14,7 @@ from src.aloepri._implementation.keymat_bridge_runtime import LayerStageFConfig,
 from src.aloepri._implementation.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
 from src.aloepri._implementation.keymat_ffn_fusion import build_keymat_fused_ffn
 from src.aloepri._implementation.keymat_norm_fusion import build_keymat_fused_rmsnorm
-from src.aloepri._implementation.static_attention_obfuscation import build_staticized_attention
+from src.aloepri._implementation.qwen.static_attention_obfuscation import build_staticized_attention
 
 
 @dataclass(frozen=True)
