@@ -16,6 +16,7 @@ from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepa
 from src.aloepri._implementation.keymat_bridge_runtime import _clear_copied_hooks
 from src.aloepri._implementation.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
 from src.keymat_norm import estimate_kappa_for_keymat
+from src.obfuscate_ffn import build_ffn_transform, generate_ffn_permutation, generate_ffn_scaling
 
 class AloePriEngine:
     """
@@ -130,7 +131,6 @@ class AloePriEngine:
             ).to(device=device, dtype=target_dtype)
             
             # FFN Transform - build it if needed
-            from src.obfuscate_ffn import build_ffn_transform, generate_ffn_permutation, generate_ffn_scaling
             ffn_intermediate_size = layer.mlp.gate_proj.out_features
             ffn_perm = generate_ffn_permutation(ffn_intermediate_size, seed=self.config.seed + 5000 + layer_idx)
             ffn_scale = generate_ffn_scaling(ffn_intermediate_size, scale_range=self.config.ffn_scale_range, seed=self.config.seed + 6000 + layer_idx)
