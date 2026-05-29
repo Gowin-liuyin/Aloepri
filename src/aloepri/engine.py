@@ -12,9 +12,9 @@ from src.aloepri.layers.ffn import wrap_mlp
 from src.aloepri.layers.attention import wrap_attention
 from src.aloepri.layers.embeddings import wrap_embedding, wrap_head
 from src.key_manager import ordinary_token_ids
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepare_stage_a_model
-from src.aloepri._implementation.keymat_bridge_runtime import _clear_copied_hooks
-from src.aloepri._implementation.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, prepare_stage_a_model
+from src.aloepri._implementation.runtime.keymat_bridge_runtime import _clear_copied_hooks
+from src.aloepri._implementation.runtime.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
 from src.keymat_norm import estimate_kappa_for_keymat
 from src.obfuscate_ffn import build_ffn_transform, generate_ffn_permutation, generate_ffn_scaling
 

@@ -10,7 +10,7 @@ from src.aloepri._implementation.bert.bert_layernorm_bridge import (
     KeyMatBertLayerNormBridge,
     build_keymat_bert_layernorm_bridge,
 )
-from src.aloepri._implementation.keymat_norm_fusion import KeyMatFusedRMSNorm
+from src.aloepri._implementation.runtime.keymat_norm_fusion import KeyMatFusedRMSNorm
 
 
 class AloePriRMSNorm(ObfuscatedLayer):

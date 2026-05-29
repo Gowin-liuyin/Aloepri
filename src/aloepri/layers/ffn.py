@@ -7,7 +7,7 @@ from typing import Optional
 from src.keymat import KeyMatTransform
 from src.obfuscate_ffn import FFNTransform
 from src.aloepri.layers.base import ObfuscatedLayer
-from src.aloepri._implementation.keymat_ffn_fusion import KeyMatFusedQwen2MLP
+from src.aloepri._implementation.runtime.keymat_ffn_fusion import KeyMatFusedQwen2MLP
 
 class AloePriMLP(ObfuscatedLayer):
     """

@@ -7,8 +7,8 @@ import torch
 
 from src.defaults import DEFAULT_SEED
 from src.model_loader import load_model_and_tokenizer, set_global_seed
-from src.aloepri._implementation.token_space_runtime import TraceRecorder
-from src.aloepri._implementation.keymat_bridge_runtime import build_default_stage_f_keymat, build_layer_stage_f_configs, calibrate_keymat_kappas
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder
+from src.aloepri._implementation.runtime.keymat_bridge_runtime import build_default_stage_f_keymat, build_layer_stage_f_configs, calibrate_keymat_kappas
 from src.aloepri._implementation.deployable_obfuscation import build_layer_stage_h_configs, build_stage_h_model
 
 

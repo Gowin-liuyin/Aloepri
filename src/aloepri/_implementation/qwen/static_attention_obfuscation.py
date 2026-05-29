@@ -10,7 +10,7 @@ from transformers.models.qwen2.modeling_qwen2 import ALL_ATTENTION_FUNCTIONS, ap
 from src.attention_keys import AttentionComplexConfig, build_attention_complex_config
 from src.gqa_layout import GQALayout
 from src.keymat import KeyMatTransform
-from src.aloepri._implementation.token_space_runtime import TraceRecorder
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder
 
 
 def _block_diag_repeat(matrix: torch.Tensor, repeats: int) -> torch.Tensor:

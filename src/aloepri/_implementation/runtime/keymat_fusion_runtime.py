@@ -13,16 +13,16 @@ from src.keymat_embed_head import (
     add_head_noise,
     build_keymat_embed_head_artifacts,
 )
-from src.aloepri._implementation.keymat_bridge_runtime import (
+from src.aloepri._implementation.runtime.keymat_bridge_runtime import (
     LayerStageFConfig,
     KeyMatDecoderLayerHandoff,
     _clear_copied_hooks,
     _ensure_list,
 )
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepare_stage_a_model
-from src.aloepri._implementation.keymat_attention_fusion import build_keymat_attention_bridge_norm_fused, build_keymat_fused_attention
-from src.aloepri._implementation.keymat_ffn_fusion import build_keymat_ffn_bridge_norm_fused, build_keymat_fused_ffn
-from src.aloepri._implementation.keymat_norm_fusion import build_keymat_fused_rmsnorm
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, prepare_stage_a_model
+from src.aloepri._implementation.runtime.keymat_attention_fusion import build_keymat_attention_bridge_norm_fused, build_keymat_fused_attention
+from src.aloepri._implementation.runtime.keymat_ffn_fusion import build_keymat_ffn_bridge_norm_fused, build_keymat_fused_ffn
+from src.aloepri._implementation.runtime.keymat_norm_fusion import build_keymat_fused_rmsnorm
 from src.keymat_norm import estimate_kappa_for_keymat
 
 
