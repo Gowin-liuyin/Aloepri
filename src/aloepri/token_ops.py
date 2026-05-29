@@ -24,13 +24,10 @@ def build_vocab_keys(
     return perm_vocab, inv_perm_vocab
 
 
-def obfuscate_input_ids(input_ids: torch.Tensor, perm_vocab: torch.Tensor) -> torch.Tensor:
-    return map_input_ids(input_ids, perm_vocab)
+obfuscate_input_ids = map_input_ids
 
 
-def restore_output_logits(logits: torch.Tensor, perm_vocab: torch.Tensor) -> torch.Tensor:
-    return restore_logits(logits, perm_vocab)
+restore_output_logits = restore_logits
 
 
-def restore_output_ids(output_ids: torch.Tensor, inv_perm_vocab: torch.Tensor) -> torch.Tensor:
-    return unmap_output_ids(output_ids, inv_perm_vocab)
+restore_output_ids = unmap_output_ids
