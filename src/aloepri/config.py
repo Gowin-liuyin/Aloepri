@@ -1,6 +1,6 @@
 ﻿from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class AloePriConfig:
@@ -35,10 +35,10 @@ class AloePriConfig:
     dtype: str = "float32"
     
     # Adapted layers (list of layer indices)
-    adapted_layers: list[int] = field(default_factory=list)
+    adapted_layers: list[int] | None = None
     
     def __post_init__(self):
-        if not self.adapted_layers:
+        if self.adapted_layers is None:
             # Default to all layers if not specified
             object.__setattr__(self, 'adapted_layers', list(range(self.num_hidden_layers)))
 
