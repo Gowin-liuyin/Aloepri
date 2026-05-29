@@ -12,7 +12,7 @@ def test_stage_k_reference_target_resolves() -> None:
 
 
 def test_redesign_stage_j_standard_bridge_target_can_be_added_later() -> None:
-    from src.aloepri._implementation.standard_weight_proof import build_stage_j_standard_weight_proof
+    from src.aloepri._implementation.analysis.standard_weight_proof import build_stage_j_standard_weight_proof
 
     payload = build_stage_j_standard_weight_proof("artifacts/stage_j_qwen_redesign_standard/server")
     assert payload["is_standard_weight_export"] is True

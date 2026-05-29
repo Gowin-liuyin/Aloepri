@@ -10,7 +10,7 @@ from safetensors.torch import load_file, save_file
 
 from src.model_loader import load_model_and_tokenizer, set_global_seed
 from src.aloepri._implementation.keymat_bridge_runtime import build_default_stage_f_keymat, calibrate_keymat_kappas
-from src.aloepri._implementation.standard_weight_proof import build_stage_j_standard_weight_proof
+from src.aloepri._implementation.analysis.standard_weight_proof import build_stage_j_standard_weight_proof
 
 
 def _ensure_link_or_copy(source_dir: Path, target_dir: Path, *, materialize: bool) -> None:

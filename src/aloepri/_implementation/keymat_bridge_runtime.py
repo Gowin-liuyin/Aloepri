@@ -12,11 +12,11 @@ from src.keymat_attention_bridge import KeyMatAttentionBridge
 from src.keymat_embed_head import KeyMatEmbeddingWrapper, KeyMatHeadWrapper, build_keymat_embed_head_artifacts
 from src.keymat_ffn import build_keymat_ffn_wrapper
 from src.keymat_norm import build_keymat_rmsnorm_wrapper, estimate_kappa_for_keymat
-from src.aloepri._implementation.keymat_family import build_diag_friendly_keymat_transform
+from src.aloepri._implementation.analysis.keymat_family import build_diag_friendly_keymat_transform
 from src.model_loader import format_chat_prompt
 from src.obfuscate_ffn import FFNTransform, build_ffn_transform, generate_ffn_permutation, generate_ffn_scaling
 from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepare_stage_a_model
-from src.aloepri._implementation.layer_recovery import attach_stage_d_hooks, manual_greedy_generate_baseline, manual_greedy_generate_stage_model
+from src.aloepri._implementation.analysis.layer_recovery import attach_stage_d_hooks, manual_greedy_generate_baseline, manual_greedy_generate_stage_model
 from src.transforms import map_input_ids, restore_logits
 
 

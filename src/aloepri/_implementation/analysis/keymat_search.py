@@ -5,7 +5,7 @@ from typing import Any
 import torch
 
 from src.keymat import build_keymat_transform, check_keymat_inverse
-from src.aloepri._implementation.keymat_family import build_diag_friendly_keymat_transform
+from src.aloepri._implementation.analysis.keymat_family import build_diag_friendly_keymat_transform
 
 
 def evaluate_keymat_candidate(

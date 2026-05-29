@@ -9,7 +9,7 @@ from transformers import AutoModel, AutoTokenizer
 
 from src.aloepri._implementation.bert.bert_layernorm_bridge import KeyMatBertLayerNormBridge
 from src.aloepri._implementation.checkpoint_io import load_stage_i_hf_bundle
-from src.aloepri._implementation.keymat_family import build_diag_friendly_keymat_transform
+from src.aloepri._implementation.analysis.keymat_family import build_diag_friendly_keymat_transform
 from src.aloepri._implementation.square_transform import SquareMonomialTransform
 from src.aloepri.adapters.bert import BertArchitectureAdapter
 from src.hidden_keys import build_hidden_transform

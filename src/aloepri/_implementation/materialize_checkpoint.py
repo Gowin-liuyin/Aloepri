@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from src.aloepri._implementation.standard_weight_proof import build_stage_j_standard_weight_proof
+from src.aloepri._implementation.analysis.standard_weight_proof import build_stage_j_standard_weight_proof
 
 def build_stage_j_redesign_manifest() -> dict[str, Any]:
     return {
