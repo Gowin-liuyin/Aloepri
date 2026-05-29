@@ -12,7 +12,7 @@ from src.gqa_layout import GQALayout
 from src.hidden_keys import build_identity_hidden_transform
 from src.keymat import KeyMatTransform, apply_inverse_keymat_transform
 from src.obfuscate_attention_complex import ComplexAttentionTraceData, ComplexQwen2Attention
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, TracingQwen2Attention
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, TracingQwen2Attention
 
 
 def _apply_last_dim_matrix(tensor: torch.Tensor, matrix: torch.Tensor) -> torch.Tensor:

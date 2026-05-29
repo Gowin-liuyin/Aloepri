@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from src.hidden_keys import HiddenTransform
 from src.obfuscate_ffn import FFNTransform, obfuscate_ffn_block
 from src.obfuscate_rmsnorm import apply_rmsnorm_obfuscation
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, TracingQwen2Attention
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, TracingQwen2Attention
 
 
 @dataclass(frozen=True)

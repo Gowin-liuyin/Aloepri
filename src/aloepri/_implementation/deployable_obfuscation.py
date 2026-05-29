@@ -9,11 +9,11 @@ from torch import nn
 from src.keymat import KeyMatTransform
 from src.keymat_embed_head import KeyMatEmbeddingWrapper, KeyMatHeadWrapper, add_head_noise, build_keymat_embed_head_artifacts
 from src.keymat_norm import estimate_kappa_for_keymat
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepare_stage_a_model
-from src.aloepri._implementation.keymat_bridge_runtime import LayerStageFConfig, _clear_copied_hooks, _ensure_list
-from src.aloepri._implementation.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
-from src.aloepri._implementation.keymat_ffn_fusion import build_keymat_fused_ffn
-from src.aloepri._implementation.keymat_norm_fusion import build_keymat_fused_rmsnorm
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, prepare_stage_a_model
+from src.aloepri._implementation.runtime.keymat_bridge_runtime import LayerStageFConfig, _clear_copied_hooks, _ensure_list
+from src.aloepri._implementation.runtime.keymat_fusion_runtime import KeyMatDecoderLayerHandoff
+from src.aloepri._implementation.runtime.keymat_ffn_fusion import build_keymat_fused_ffn
+from src.aloepri._implementation.runtime.keymat_norm_fusion import build_keymat_fused_rmsnorm
 from src.aloepri._implementation.qwen.static_attention_obfuscation import build_staticized_attention
 
 

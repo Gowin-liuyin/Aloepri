@@ -8,7 +8,7 @@ from src.hidden_keys import HiddenTransform
 from src.obfuscate_attention_complex import ComplexQwen2Attention
 from src.obfuscate_ffn import FFNTransform, obfuscate_ffn_block
 from src.obfuscate_rmsnorm import apply_rmsnorm_obfuscation
-from src.aloepri._implementation.token_space_runtime import TraceRecorder
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder
 from src.aloepri._implementation.analysis.layer_recovery import LayerStageDConfig
 
 

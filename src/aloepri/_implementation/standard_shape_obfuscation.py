@@ -7,7 +7,7 @@ from torch import nn
 
 from src.key_manager import ordinary_token_ids
 from src.keymat_embed_head import add_embed_noise, add_head_noise
-from src.aloepri._implementation.token_space_runtime import TraceRecorder, prepare_stage_a_model
+from src.aloepri._implementation.runtime.token_space_runtime import TraceRecorder, prepare_stage_a_model
 from src.aloepri._implementation.square_transform import SquareMonomialTransform, build_square_monomial_transform
 
 

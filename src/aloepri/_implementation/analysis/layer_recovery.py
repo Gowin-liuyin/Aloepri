@@ -18,7 +18,7 @@ from src.obfuscate_ffn import (
     obfuscate_ffn_block,
 )
 from src.obfuscate_rmsnorm import apply_rmsnorm_obfuscation
-from src.aloepri._implementation.token_space_runtime import StageBHiddenPermutationModel, TraceRecorder
+from src.aloepri._implementation.runtime.token_space_runtime import StageBHiddenPermutationModel, TraceRecorder
 from src.transforms import apply_hidden_transform, apply_inverse_hidden_transform, map_input_ids, restore_logits, unmap_output_ids
 
 

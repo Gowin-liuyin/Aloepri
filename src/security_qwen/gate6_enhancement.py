@@ -19,7 +19,7 @@ from src.aloepri._implementation.standard_shape_obfuscation import (
     obfuscate_head_with_square_transform_stage_a,
     permute_rmsnorm_weight_for_square,
 )
-from src.aloepri._implementation.token_space_runtime import prepare_stage_a_model
+from src.aloepri._implementation.runtime.token_space_runtime import prepare_stage_a_model
 from src.aloepri._implementation.square_transform import build_square_monomial_transform
 from src.transforms import map_input_ids, restore_logits
 
