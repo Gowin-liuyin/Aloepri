@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from src.aloepri._implementation.keymat_search import evaluate_keymat_candidate, rank_keymat_candidates
+from src.aloepri._implementation.analysis.keymat_search import evaluate_keymat_candidate, rank_keymat_candidates
 
 
 def evaluate_keymat_grid(

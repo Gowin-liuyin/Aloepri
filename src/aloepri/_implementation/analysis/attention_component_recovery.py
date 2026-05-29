@@ -9,7 +9,7 @@ from src.obfuscate_attention_complex import ComplexQwen2Attention
 from src.obfuscate_ffn import FFNTransform, obfuscate_ffn_block
 from src.obfuscate_rmsnorm import apply_rmsnorm_obfuscation
 from src.aloepri._implementation.token_space_runtime import TraceRecorder
-from src.aloepri._implementation.layer_recovery import LayerStageDConfig
+from src.aloepri._implementation.analysis.layer_recovery import LayerStageDConfig
 
 
 @dataclass(frozen=True)
@@ -64,7 +64,7 @@ def attach_stage_e_hooks(
             )
             restorations.append((layer_idx, "self_attn", original_attention))
         else:
-            from src.aloepri._implementation.layer_recovery import LayerTracingQwen2Attention
+            from src.aloepri._implementation.analysis.layer_recovery import LayerTracingQwen2Attention
 
             layer.self_attn = LayerTracingQwen2Attention(
                 attention_module=original_attention,

@@ -10,7 +10,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 from src.key_manager import validate_permutation
 from src.model_loader import resolve_torch_dtype
 from src.aloepri._implementation.deployable_obfuscation import build_stage_h_deployable_inventory
-from src.aloepri._implementation.expression_audit import build_redesigned_expression_audit
+from src.aloepri._implementation.analysis.expression_audit import build_redesigned_expression_audit
 
 
 def _normalize_saved_tokenizer_config(server_dir: Path) -> None:
