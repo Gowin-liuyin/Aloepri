@@ -67,24 +67,27 @@ from src.security_qwen.isa import (
     load_isa_model_bundle,
     run_isa_baseline,
 )
-from src.security_qwen.tfma import build_tfma_template
-from src.security_qwen.sda import build_sda_template
 
 __all__ = [
+    # Targets and artifacts
     "SecurityResolvedTarget",
     "SecurityTargetSpec",
     "default_security_targets",
     "get_security_target",
     "resolve_security_target",
     "security_targets_payload",
+    # Datasets
     "DatasetSpec",
     "default_phase0_datasets",
     "phase0_dataset_payload",
-    "security_matrix_payload",
-    "security_summary_payload",
+    # Schema and matrix
     "SecurityEvalTarget",
     "build_security_eval_payload",
     "validate_security_eval_payload",
+    "security_matrix_payload",
+    # Summary
+    "security_summary_payload",
+    # VMA (vocabulary mapping attack)
     "build_vma_template",
     "build_vma_layer_ablation_payload",
     "build_vma_source_attribution_payload",
@@ -92,7 +95,9 @@ __all__ = [
     "default_vma_gate1_targets",
     "infer_vma_default_projection_layers",
     "run_vma_baseline",
+    # IA (invariant attack)
     "build_ia_template",
+    # IMA (inversion model attack)
     "IMABaselineConfig",
     "IMAPaperLikeConfig",
     "build_ima_template",
@@ -103,27 +108,29 @@ __all__ = [
     "load_ima_embedding_sources",
     "run_ima_baseline",
     "run_ima_paper_like",
+    # ISA (internal state attack)
     "ISABaselineConfig",
     "build_isa_comparison_payload",
     "build_isa_template",
     "default_isa_gate3_targets",
     "load_isa_model_bundle",
     "run_isa_baseline",
+    # TFMA (token frequency mapping attack)
     "FrequencyAttackConfig",
     "build_frequency_corpora",
     "build_tfma_comparison_payload",
     "build_tfma_template",
     "default_frequency_gate4_targets",
     "run_tfma_baseline",
+    # SDA (substitution deciphering attack)
     "SDABaselineConfig",
     "build_sda_comparison_payload",
     "build_sda_template",
     "run_sda_baseline",
+    # Gate6 enhancement
     "GATE6_SENSITIVE_TERMS",
     "Gate6Case",
     "default_gate6_cases",
     "ensure_gate6_artifact",
     "security_sensitive_plain_ids",
-    "build_tfma_template",
-    "build_sda_template",
 ]
