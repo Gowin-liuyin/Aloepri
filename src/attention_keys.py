@@ -133,38 +133,29 @@ def generate_block_perm(
     return perm_blocks, block_matrix
 
 
-def generate_tau_kv(num_kv_heads: int, seed: int) -> tuple[torch.Tensor, torch.Tensor]:
+def _generate_derangement_permutation(n: int, seed: int) -> tuple[torch.Tensor, torch.Tensor]:
     generator = torch.Generator(device="cpu")
     generator.manual_seed(seed)
-    tau = torch.randperm(num_kv_heads, generator=generator, dtype=torch.long)
-    if num_kv_heads > 1:
-        identity = torch.arange(num_kv_heads, dtype=torch.long)
+    tau = torch.randperm(n, generator=generator, dtype=torch.long)
+    if n > 1:
+        identity = torch.arange(n, dtype=torch.long)
         attempts = 0
         while torch.equal(tau, identity) and attempts < 8:
-            tau = torch.randperm(num_kv_heads, generator=generator, dtype=torch.long)
+            tau = torch.randperm(n, generator=generator, dtype=torch.long)
             attempts += 1
         if torch.equal(tau, identity):
             tau = torch.roll(identity, shifts=1)
     inv = torch.empty_like(tau)
-    inv[tau] = torch.arange(num_kv_heads, dtype=torch.long)
+    inv[tau] = torch.arange(n, dtype=torch.long)
     return tau, inv
+
+
+def generate_tau_kv(num_kv_heads: int, seed: int) -> tuple[torch.Tensor, torch.Tensor]:
+    return _generate_derangement_permutation(num_kv_heads, seed)
 
 
 def generate_tau_group(num_groups: int, seed: int) -> tuple[torch.Tensor, torch.Tensor]:
-    generator = torch.Generator(device="cpu")
-    generator.manual_seed(seed)
-    tau = torch.randperm(num_groups, generator=generator, dtype=torch.long)
-    if num_groups > 1:
-        identity = torch.arange(num_groups, dtype=torch.long)
-        attempts = 0
-        while torch.equal(tau, identity) and attempts < 8:
-            tau = torch.randperm(num_groups, generator=generator, dtype=torch.long)
-            attempts += 1
-        if torch.equal(tau, identity):
-            tau = torch.roll(identity, shifts=1)
-    inv = torch.empty_like(tau)
-    inv[tau] = torch.arange(num_groups, dtype=torch.long)
-    return tau, inv
+    return _generate_derangement_permutation(num_groups, seed)
 
 
 def build_attention_complex_config(
