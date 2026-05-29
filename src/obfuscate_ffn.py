@@ -1,57 +1,20 @@
 ﻿from __future__ import annotations
 
-from dataclasses import dataclass
-
 import torch
 from torch import nn
 
-from src.hidden_keys import HiddenTransform
+from src.hidden_keys import (
+    HiddenTransform,
+    build_hidden_transform,
+    generate_hidden_permutation,
+    generate_hidden_scaling,
+)
 from src.transforms import apply_hidden_transform, apply_inverse_hidden_transform
 
-
-@dataclass(frozen=True)
-class FFNTransform:
-    perm: torch.Tensor
-    inv_perm: torch.Tensor
-    scale: torch.Tensor
-    inv_scale: torch.Tensor
-
-    @property
-    def dim(self) -> int:
-        return int(self.perm.numel())
-
-
-def generate_ffn_permutation(intermediate_size: int, seed: int) -> torch.Tensor:
-    generator = torch.Generator(device="cpu")
-    generator.manual_seed(seed)
-    return torch.randperm(intermediate_size, generator=generator, dtype=torch.long)
-
-
-def generate_ffn_scaling(
-    intermediate_size: int,
-    scale_range: tuple[float, float],
-    seed: int,
-) -> torch.Tensor:
-    low, high = scale_range
-    if low <= 0 or high <= 0 or low > high:
-        raise ValueError(f"Invalid FFN scale range: {scale_range}")
-    generator = torch.Generator(device="cpu")
-    generator.manual_seed(seed)
-    return torch.empty(intermediate_size, dtype=torch.float32).uniform_(low, high, generator=generator)
-
-
-def build_ffn_transform(perm: torch.Tensor, scale: torch.Tensor) -> FFNTransform:
-    perm = torch.as_tensor(perm, dtype=torch.long).clone()
-    scale = torch.as_tensor(scale, dtype=torch.float32).clone()
-    inv_perm = torch.empty_like(perm)
-    inv_perm[perm] = torch.arange(perm.numel(), dtype=torch.long)
-    inv_scale = 1.0 / scale
-    return FFNTransform(
-        perm=perm,
-        inv_perm=inv_perm,
-        scale=scale,
-        inv_scale=inv_scale,
-    )
+FFNTransform = HiddenTransform
+generate_ffn_permutation = generate_hidden_permutation
+generate_ffn_scaling = generate_hidden_scaling
+build_ffn_transform = build_hidden_transform
 
 
 def apply_ffn_permutation(hidden: torch.Tensor, ffn_transform: FFNTransform) -> torch.Tensor:
