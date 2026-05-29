@@ -125,3 +125,8 @@ def test_aloepri_config_and_engine_accept_llama() -> None:
     assert config.architecture_family == "llama_decoder"
     engine = AloePriEngine.from_model(model, _Tokenizer(), alpha_e=0.0, alpha_h=0.0)
     assert engine.config.architecture_family == "llama_decoder"
+
+
+def test_llama_adapter_exposes_shared_compatibility_classmethod() -> None:
+    model = _LlamaModel()
+    assert LlamaArchitectureAdapter.is_compatible_model(model) is True

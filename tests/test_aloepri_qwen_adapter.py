@@ -102,3 +102,8 @@ def test_qwen_adapter_rejects_non_qwen_model_type() -> None:
     model = _Model()
     model.config.model_type = "llama"
     assert is_qwen_compatible_model(model) is False
+
+
+def test_qwen_adapter_exposes_shared_compatibility_classmethod() -> None:
+    model = _Model()
+    assert QwenArchitectureAdapter.is_compatible_model(model) is True

@@ -147,3 +147,8 @@ def test_bert_adapter_accepts_missing_optional_pooler() -> None:
     delattr(model, "pooler")
     adapter = BertArchitectureAdapter.from_model(model)
     assert adapter.describe()["has_pooler"] is False
+
+
+def test_bert_adapter_exposes_shared_compatibility_classmethod() -> None:
+    model = _BertModel()
+    assert BertArchitectureAdapter.is_compatible_model(model) is True
