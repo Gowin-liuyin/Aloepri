@@ -1,7 +1,6 @@
 ﻿from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional, Tuple, List, Dict
 
 @dataclass(frozen=True)
 class AloePriConfig:
@@ -23,12 +22,12 @@ class AloePriConfig:
     
     # Attention specific
     attention_profile: str = "rqk_hqk_block_taukv_taugroup"
-    qk_scale_range: Tuple[float, float] = (0.95, 1.05)
+    qk_scale_range: tuple[float, float] = (0.95, 1.05)
     beta: int = 8
     gamma: float = 1e3
     
     # FFN specific
-    ffn_scale_range: Tuple[float, float] = (0.9, 1.1)
+    ffn_scale_range: tuple[float, float] = (0.9, 1.1)
     
     # Execution parameters
     seed: int = 20260323
@@ -36,7 +35,7 @@ class AloePriConfig:
     dtype: str = "float32"
     
     # Adapted layers (list of layer indices)
-    adapted_layers: List[int] = field(default_factory=list)
+    adapted_layers: list[int] = field(default_factory=list)
     
     def __post_init__(self):
         if not self.adapted_layers:
