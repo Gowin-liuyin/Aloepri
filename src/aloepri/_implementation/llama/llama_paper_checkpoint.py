@@ -155,3 +155,26 @@ def export_stage_j_llama_paper_consistent_checkpoint(
     _write_json(manifest_path, manifest)
     _write_json(export_dir / "paper_consistent_target.json", build_stage_j_llama_paper_consistent_target())
     return paths
+
+
+def export_llama_paper_checkpoint(
+    export_dir: str | Path = DEFAULT_LLAMA_PAPER_CONSISTENT_DIR,
+    *,
+    model_dir: str | Path = DEFAULT_LLAMA_INSTRUCT_MODEL_DIR,
+    seed: int = DEFAULT_SEED,
+    dtype: str = "bfloat16",
+    device: str = "cpu",
+    alpha_e: float = 0.02,
+    alpha_h: float = 0.01,
+    num_layers: int | None = None,
+) -> dict[str, Path]:
+    return export_stage_j_llama_paper_consistent_checkpoint(
+        export_dir,
+        model_dir=model_dir,
+        seed=seed,
+        dtype=dtype,
+        device=device,
+        alpha_e=alpha_e,
+        alpha_h=alpha_h,
+        num_layers=num_layers,
+    )
