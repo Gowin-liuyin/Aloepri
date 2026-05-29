@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.aloepri._implementation.release_bundle_impl import StageKProfile, export_stage_k_release
+from src.aloepri._implementation.export.release_bundle_impl import StageKProfile, export_stage_k_release
 
 
 @dataclass(frozen=True)

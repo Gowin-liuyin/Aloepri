@@ -12,9 +12,9 @@ from src.defaults import DEFAULT_SEED
 from src.key_manager import generate_vocab_permutation, invert_permutation, ordinary_token_ids
 from src.model_loader import resolve_torch_dtype, set_global_seed
 from src.obfuscate_embed_head import permute_embedding_weight
-from src.aloepri._implementation.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
-from src.aloepri._implementation.square_transform import build_square_monomial_transform
-from src.aloepri._implementation.standard_shape_obfuscation import (
+from src.aloepri._implementation.export.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
+from src.aloepri._implementation.export.square_transform import build_square_monomial_transform
+from src.aloepri._implementation.export.standard_shape_obfuscation import (
     adapt_input_linear_weight_for_square,
     adapt_output_bias_for_square,
     adapt_output_linear_weight_for_square,

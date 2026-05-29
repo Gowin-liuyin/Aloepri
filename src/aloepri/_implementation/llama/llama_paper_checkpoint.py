@@ -7,8 +7,8 @@ from typing import Any
 from src.defaults import DEFAULT_SEED
 from src.key_manager import ordinary_token_ids
 from src.model_loader import load_model_and_tokenizer, set_global_seed
-from src.aloepri._implementation.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
-from src.aloepri._implementation.standard_shape_obfuscation import build_stage_j_square_model
+from src.aloepri._implementation.export.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
+from src.aloepri._implementation.export.standard_shape_obfuscation import build_stage_j_square_model
 from src.aloepri._implementation.analysis.standard_weight_proof import build_stage_j_standard_weight_proof
 
 

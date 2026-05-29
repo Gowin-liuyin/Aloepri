@@ -9,7 +9,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
 from src.key_manager import validate_permutation
 from src.model_loader import resolve_torch_dtype
-from src.aloepri._implementation.deployable_obfuscation import build_stage_h_deployable_inventory
+from src.aloepri._implementation.export.deployable_obfuscation import build_stage_h_deployable_inventory
 from src.aloepri._implementation.analysis.expression_audit import build_redesigned_expression_audit
 
 

@@ -3,8 +3,8 @@
 from pathlib import Path
 from typing import Any
 
-from src.aloepri._implementation.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
-from src.aloepri._implementation.standard_shape_obfuscation import build_stage_j_square_model
+from src.aloepri._implementation.export.checkpoint_io import export_stage_i_vllm_checkpoint, summarize_token_partitions
+from src.aloepri._implementation.export.standard_shape_obfuscation import build_stage_j_square_model
 
 
 def build_standard_shape_full_bundle(

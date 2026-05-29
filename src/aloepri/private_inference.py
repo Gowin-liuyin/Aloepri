@@ -6,7 +6,7 @@ from typing import Any
 
 import torch
 
-from src.aloepri._implementation.checkpoint_io import load_stage_i_hf_bundle
+from src.aloepri._implementation.export.checkpoint_io import load_stage_i_hf_bundle
 from src.llama_local_dev import tokenize_llama_prompt
 from src.transforms import map_input_ids, restore_logits
 

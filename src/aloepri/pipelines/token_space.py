@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from src.aloepri._implementation.runtime.token_space_runtime import prepare_stage_a_model
-from src.aloepri._implementation.checkpoint_io import export_stage_i_vllm_checkpoint, load_stage_i_hf_bundle, summarize_token_partitions
+from src.aloepri._implementation.export.checkpoint_io import export_stage_i_vllm_checkpoint, load_stage_i_hf_bundle, summarize_token_partitions
 
 
 def build_token_space_bundle(

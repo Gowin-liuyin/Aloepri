@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Any
 
-from src.aloepri._implementation.release_bundle_impl import export_stage_k_release
+from src.aloepri._implementation.export.release_bundle_impl import export_stage_k_release
 
 
 def export_release_bundle(
